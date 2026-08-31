@@ -12,7 +12,7 @@ This library depends on the following libraries:
   cl-cffi-pango
   cl-cffi-cairo
 
-The libraries are available from https://github.com/crategus website.
+The libraries are available from https://codeberg.org/crategus website.
 The cl-cffi-gtk3 API documentation is available from the
 crategus.com/books/cl-cffi-gtk3 website.
 

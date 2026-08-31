@@ -40,7 +40,7 @@
                                          :version "0.00"
                                          :copyright "(c) Dieter Kaiser"
                                          :website
-                                         "http:\\github.com/crategus/cl-cffi-gtk3"
+                                         "https://codeberg.org/crategus/cl-cffi-gtk3"
                                          :website-label "Project web site"
                                          :license (license-text)
                                          :authors '("Dieter Kaiser")

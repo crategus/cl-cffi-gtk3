@@ -317,8 +317,7 @@
                                :program-name "Simple Application"
                                :version "0.9"
                                :copyright "(c) Dieter Kaiser"
-                               :website
-                               "github.com/crategus/cl-cffi-gtk"
+                               :website "codeberg.org/crategus/cl-cffi-gtk3"
                                :website-label "Project web site"
                                :license "MIT"
                                :authors '("Dieter Kaiser")

@@ -230,7 +230,7 @@
       (is (typep (gtk:recent-info-gicon info) 'g:themed-icon))
       (is (string= "rtest-gtk3-recent-manager.lisp"
                    (gtk:recent-info-short-name info)))
-      (is (string= "/home/dieter/Lisp/github/gtk3/test/rtest-gtk3-recent-manager.lisp"
+      (is (string= "/home/dieter/Lisp/codeberg/gtk3/test/rtest-gtk3-recent-manager.lisp"
                    (gtk:recent-info-uri-display info)))
       (is (<= 0 (gtk:recent-info-age info)))
       (is-true (gtk:recent-info-is-local info))

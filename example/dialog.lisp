@@ -76,8 +76,7 @@
                                 :program-name "GTK Demo"
                                 :version version
                                 :copyright "(c) Dieter Kaiser"
-                                :website
-                                "github.com/crategus/cl-cffi-gtk"
+                                :website "codeberg/crategus/cl-cffi-gtk3"
                                 :website-label "Project web site"
                                 :license (dialog-license-text)
                                 :authors '("Dieter Kaiser")
