@@ -11,7 +11,7 @@
 ;;;;
 ;;;; Look at the Image demo for additional pixbuf usage examples.
 ;;;;
-;;;; 2025-06-03
+;;;; 2026-09-22
 
 (in-package :gtk3-example)
 
@@ -72,7 +72,6 @@
                               ypos
                               k
                               k
-                              :bilinear
                               255)))
     (gdk:cairo-set-source-pixbuf cr frame 0.0d0 0.0d0)
     (cairo:paint cr)
