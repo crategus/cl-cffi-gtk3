@@ -7,7 +7,7 @@
 ;;;; This demo code shows some of the more obscure cases, in the simple case a
 ;;;; call to the function gtk:image-new-from-file is all you need.
 ;;;;
-;;;; 2024-1-3
+;;;; 2026-09-22
 
 (in-package :gtk3-example)
 
@@ -40,7 +40,6 @@
           (g:signal-connect pixbuf-loader "area-prepared"
              (lambda (loader)
                (let ((pixbuf (gdk:pixbuf-loader-pixbuf loader)))
-                 (gdk:pixbuf-fill pixbuf #xaaaaaaff)
                  (gtk:image-set-from-pixbuf image pixbuf))))
           (g:signal-connect pixbuf-loader "area-updated"
              (lambda (loader x y width height)
