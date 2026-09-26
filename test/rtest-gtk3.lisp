@@ -1,11 +1,12 @@
 (defpackage :gtk-test
   (:use :fiveam :iterate :common-lisp)
   (:export #:run!
+           #:run*
            #:list-child-properties
            #:list-style-properties
            #:approx-equal)
   (:import-from :glib-test  #:*first-run-testsuite*
-                            #:run-repeat
+                            #:run*
                             #:approx-equal)
   (:import-from :glib)
   (:import-from :gobject)
