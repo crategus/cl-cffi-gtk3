@@ -63,7 +63,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-tree-selection-properties
-  (glib-test:with-check-memory (view (selection 2) :strong 1)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 1)
     (is (typep (setf view (make-instance 'gtk:tree-view)) 'gtk:tree-view))
     (is (typep (setf selection (gtk:tree-view-selection view)) 'gtk:tree-selection))
     ;; Property MODE
@@ -80,7 +80,7 @@
 ;;;     gtk_tree_selection_set_select_function
 
 (test gtk-tree-selection-set-select-function
-  (glib-test:with-check-memory (view (selection 2) :strong 2)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 2)
     (let (msg)
       (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
       (setf selection (gtk:tree-view-selection view))
@@ -98,7 +98,7 @@
 ;;;     gtk_tree_selection_get_tree_view
 
 (test gtk-tree-selection-tree-view
-  (glib-test:with-check-memory (view (selection 2) :strong 1)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 1)
     (setf view (make-instance 'gtk:tree-view))
     (setf selection (gtk:tree-view-selection view))
     (is (typep (gtk:tree-selection-tree-view selection) 'gtk:tree-view))))
@@ -108,7 +108,7 @@
 ;; TODO: Improve this test
 
 (test gtk-tree-selection-selected
-  (glib-test:with-check-memory ((view 2) (selection 2) :strong 3)
+  (glib-test:with-check-memory ((view :ref 2) (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (is (= 1 (g:object-ref-count view)))
     (setf selection (gtk:tree-view-selection view))
@@ -123,7 +123,7 @@
 
 ;; Not expanded tree view
 (test gtk-tree-selection-selected-foreach.1
-  (glib-test:with-check-memory (view (selection 2) :strong 3)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (setf selection (gtk:tree-view-selection view))
     (let (msg)
@@ -137,7 +137,7 @@
 
 ;; Expanded tree view
 (test gtk-tree-selection-selected-foreach.2
-  (glib-test:with-check-memory (view (selection 2) :strong 3)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (setf selection (gtk:tree-view-selection view))
     (let (msg)
@@ -158,7 +158,7 @@
 ;;;     gtk_tree_selection_path_is_selected
 
 (test gtk-tree-selection-select/unselect-path
-  (glib-test:with-check-memory (view (selection 2) :strong 3)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (setf selection (gtk:tree-view-selection view))
     (let ((path (gtk:tree-path-new-from-string "1")))
@@ -176,7 +176,7 @@
 
 ;; Not expanded tree view
 (test gtk-tree-selection-select-all.1
-  (glib-test:with-check-memory (view (selection 2) :strong 3)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (setf selection (gtk:tree-view-selection view))
     (is (eq :multiple (setf (gtk:tree-selection-mode selection) :multiple)))
@@ -194,7 +194,7 @@
 
 ;; Expanded tree view
 (test gtk-tree-selection-select-all.2
-  (glib-test:with-check-memory (view (selection 2) :strong 3)
+  (glib-test:with-check-memory (view (selection :ref 2) :strong 3)
     (setf view (gtk:tree-view-new-with-model (create-and-fill-model-simple)))
     (setf selection (gtk:tree-view-selection view))
     (is (eq :multiple (setf (gtk:tree-selection-mode selection) :multiple)))

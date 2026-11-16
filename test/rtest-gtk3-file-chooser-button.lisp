@@ -86,7 +86,7 @@
 ;; TODO: Button gets 12 references. Is this correct?
 
 (test gtk-file-chooser-button-properties
-  (glib-test:with-check-memory ((button 12) :strong 1)
+  (glib-test:with-check-memory ((button :ref 12) :strong 1)
     (setf button (make-instance 'gtk:file-chooser-button))
 ;   (signals(error) (gtk:file-chooser-button-dialog button))
     (is-true (gtk:file-chooser-button-focus-on-click button))
@@ -106,7 +106,7 @@
     (is (eq :open (gtk:file-chooser-action button)))))
 
 (test gtk-file-chooser-button-new.2
-  (glib-test:with-check-memory ((button 12) :strong 1)
+  (glib-test:with-check-memory ((button :ref 12) :strong 1)
     (is (typep (setf button
                      (gtk:file-chooser-button-new "title" :select-folder))
                'gtk:file-chooser-button))
@@ -116,7 +116,7 @@
 ;;;     gtk_file_chooser_button_new_with_dialog
 
 (test gtk-file-chooser-button-new-with-dialog
-  (glib-test:with-check-memory (dialog (button 12) :strong 1)
+  (glib-test:with-check-memory (dialog (button :ref 12) :strong 1)
     (setf dialog (make-instance 'gtk:file-chooser-dialog))
     (is (typep (setf button
                      (gtk:file-chooser-button-new-with-dialog dialog))

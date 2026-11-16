@@ -302,7 +302,7 @@
 
 #+nil
 (test gtk-action-create-menu-item
-  (glib-test:with-check-memory ((action 2) :strong 2)
+  (glib-test:with-check-memory ((action :ref 2) :strong 2)
     (is (typep (setf action (gtk:action-new "action")) 'gtk:action))
     (is (typep (gtk:action-create-menu-item action) 'gtk:image-menu-item))))
 
@@ -310,7 +310,7 @@
 
 #+nil
 (test gtk-action-create-tool-item
-  (glib-test:with-check-memory ((action 2) :strong 2)
+  (glib-test:with-check-memory ((action :ref 2) :strong 2)
     (is (typep (setf action (gtk:action-new "action")) 'gtk:action))
     (is (typep (gtk:action-create-tool-item action) 'gtk:tool-button))))
 
@@ -327,7 +327,7 @@
 
 #+nil
 (test gtk-action-proxies
-  (glib-test:with-check-memory ((action 3) :strong 3)
+  (glib-test:with-check-memory ((action :ref 3) :strong 3)
     (is (typep (setf action (gtk:action-new "action")) 'gtk:action))
     (is-false (gtk:action-proxies action))
     ;; Add a tool item to list of proxies
@@ -342,7 +342,7 @@
 
 #+nil
 (test gtk-action-connect-accelerator
-  (glib-test:with-check-memory ((group 2) action :strong 1)
+  (glib-test:with-check-memory ((group :ref 2) action :strong 1)
     (is (typep (setf group (gtk:accel-group-new)) 'gtk:accel-group))
     (is (typep (setf action (gtk:action-new "action")) 'gtk:action))
     (is (string= "<test>/File/Exit"

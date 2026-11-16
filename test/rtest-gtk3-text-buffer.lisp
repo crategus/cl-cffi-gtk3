@@ -170,7 +170,7 @@ dargestellt werden.")
     (is (typep (setf buffer (gtk:text-buffer-new nil)) 'gtk:text-buffer))))
 
 (test gtk-text-buffer-new.3
-  (glib-test:with-check-memory (buffer (table 3) :strong 1)
+  (glib-test:with-check-memory (buffer (table :ref 3) :strong 1)
     (is (typep (setf table (gtk:text-tag-table-new)) 'gtk:text-tag-table))
     (is (typep (setf buffer (gtk:text-buffer-new table)) 'gtk:text-buffer))
     (is (eq table (gtk:text-buffer-tag-table (gtk:text-buffer-new table))))))

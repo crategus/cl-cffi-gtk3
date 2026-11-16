@@ -389,7 +389,7 @@
 ;; This test adds two strong references. We skip it.
 
 (test gtk-icon-info-builtin-pixbuf
-  (glib-test:with-check-memory ((info 2) :strong 2)
+  (glib-test:with-check-memory ((info :ref 2) :strong 2)
     (let* ((theme (gtk:icon-theme-default))
            (name (gtk:icon-theme-example-icon-name theme)))
       (is (typep (setf info
@@ -400,7 +400,7 @@
 ;;;     gtk_icon_info_load_icon
 
 (test gtk-icon-info-load-icon
-  (glib-test:with-check-memory ((info 2) (pixbuf 2) :strong 2)
+  (glib-test:with-check-memory ((info :ref 2) (pixbuf :ref 2) :strong 2)
     (let* ((theme (gtk:icon-theme-default))
            (name (gtk:icon-theme-example-icon-name theme)))
       (is (typep (setf info
@@ -412,7 +412,7 @@
 ;;;     gtk_icon_info_load_surface
 
 (test gtk-icon-info-load-surface
-  (glib-test:with-check-memory ((info 2) :strong 1)
+  (glib-test:with-check-memory ((info :ref 2) :strong 1)
     (let* ((theme (gtk:icon-theme-default))
            (name (gtk:icon-theme-example-icon-name theme))
            surface)
@@ -430,7 +430,7 @@
 ;;;     gtk_icon_info_load_symbolic
 
 (test gtk-icon-info-load-symbolic
-  (glib-test:with-check-memory ((info 2) :strong 2)
+  (glib-test:with-check-memory ((info :ref 2) :strong 2)
     (let* ((theme (gtk:icon-theme-default))
            (name (gtk:icon-theme-example-icon-name theme)))
       (is (typep (setf info

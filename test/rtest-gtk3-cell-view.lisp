@@ -100,7 +100,7 @@
 ;; TODO: Why 3 references for AREA
 
 (test gtk-cell-view-new-with-context.2
-  (glib-test:with-check-memory (view (area 3) :strong 1)
+  (glib-test:with-check-memory (view (area :ref 3) :strong 1)
     (is (typep (setf area (make-instance 'gtk:cell-area-box)) 'gtk:cell-area-box))
     (is (typep (setf view (gtk:cell-view-new-with-context area nil)) 'gtk:cell-view))))
 
@@ -119,7 +119,7 @@
 ;;;     gtk_cell_view_new_with_pixbuf
 
 (test gtk-cell-view-new-with-pixbuf
-  (glib-test:with-check-memory (view (pixbuf 2) :strong 1)
+  (glib-test:with-check-memory (view (pixbuf :ref 2) :strong 1)
     (is (typep (setf pixbuf
                      (gdk:pixbuf-new-from-file
                          (glib-sys:sys-path "test/resource/gtk-logo-24.png")))

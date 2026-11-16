@@ -270,7 +270,7 @@
 
 (test gtk-tree-row-reference-new
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((model 3) :strong 1)
+    (glib-test:with-check-memory ((model :ref 3) :strong 1)
       (let ((path (gtk:tree-path-new-from-string "2"))
             (row nil))
         (setf model (create-and-fill-list-store))
@@ -287,7 +287,7 @@
 
 (test gtk-tree-row-reference-copy
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((model 5) :strong 1)
+    (glib-test:with-check-memory ((model :ref 5) :strong 1)
       (let ((path (gtk:tree-path-new-from-string "2"))
             (row1 nil) (row2 nil))
         (setf model (create-and-fill-list-store))

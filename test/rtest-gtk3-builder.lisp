@@ -128,7 +128,7 @@
 ;;;     gtk_builder_new
 
 (test gtk-builder-new
-  (glib-test:with-check-memory (builder (dialog 2) (menu 2) :strong 2)
+  (glib-test:with-check-memory (builder (dialog :ref 2) (menu :ref 2) :strong 2)
     (let ((path (glib-sys:sys-path "test/resource/rtest-application.ui")))
       ;; gtk:builder-new is implemented with make-instance
       (is (typep (setf builder (gtk:builder-new)) 'gtk:builder))

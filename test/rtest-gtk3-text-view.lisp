@@ -307,7 +307,7 @@
 
 #+nil
 (test gtk-text-view-new-with-buffer
-  (glib-test:with-check-memory ((view 2) buffer :strong 1)
+  (glib-test:with-check-memory ((view :ref 2) buffer :strong 1)
     (is (typep (setf buffer (gtk:text-buffer-new)) 'gtk:text-buffer))
     (is (typep (setf view (gtk:text-view-new-with-buffer buffer)) 'gtk:text-view))
     ;; Remove reference

@@ -63,7 +63,7 @@
 ;;;     gtk_tree_model_filter_new
 
 (test gtk-tree-model-filter-new
-  (glib-test:with-check-memory ((child 2) model :strong 1)
+  (glib-test:with-check-memory ((child :ref 2) model :strong 1)
     (is (typep (setf child
                      (create-list-store-for-package)) 'gtk:tree-model))
     (is (= 1 (g:object-ref-count child)))

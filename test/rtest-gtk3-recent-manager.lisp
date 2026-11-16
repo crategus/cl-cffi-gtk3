@@ -80,7 +80,7 @@
 ;;; --- Properties -------------------------------------------------------------
 
 (test gtk-recent-manager-properties.1
-  (glib-test:with-check-memory ((manager 2) :strong 1)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 1)
     (is (typep (setf manager
                      (gtk:recent-manager-default)) 'gtk:recent-manager))
     (is (stringp (gtk:recent-manager-filename manager)))
@@ -88,7 +88,7 @@
 
 #+crategus
 (test gtk-recent-manager-properties.2
-  (glib-test:with-check-memory ((manager 2) :strong 1)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 1)
     (is (typep (setf manager
                      (gtk:recent-manager-default)) 'gtk:recent-manager))
     (is (string= "/home/dieter/.local/share/recently-used.xbel"
@@ -107,14 +107,14 @@
 ;;;     gtk_recent_manager_get_default
 
 (test gtk-recent-manager-default
-  (glib-test:with-check-memory ((manager 2) :strong 1)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 1)
     (is (typep (setf manager
                      (gtk:recent-manager-default)) 'gtk:recent-manager))))
 
 ;;;     gtk_recent_manager_get_items
 
 (test gtk-recent-manager-items
-  (glib-test:with-check-memory ((recent 2) :strong 1)
+  (glib-test:with-check-memory ((recent :ref 2) :strong 1)
     (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
     (is (every (lambda (x) (typep x 'gtk:recent-info))
                (gtk:recent-manager-items recent)))))
@@ -145,7 +145,7 @@
 
 #+nil
 (test gtk-recent-manager-add-item
-  (glib-test:with-check-memory ((manager 2) :strong 1)
+  (glib-test:with-check-memory ((manager :ref 2) :strong 1)
     (let* ((path (glib-sys:sys-path "test/rtest-gtk3-recent-manager.lisp"))
            (filename (namestring path))
            (uri (concatenate 'string "file://" filename)))
@@ -172,7 +172,7 @@
 ;;;     gtk_recent_info_get_uri
 
 (test gtk-recent-info-uri
-  (glib-test:with-check-memory ((recent 2) :strong 1)
+  (glib-test:with-check-memory ((recent :ref 2) :strong 1)
     (is (typep (setf recent (gtk:recent-manager-default)) 'gtk:recent-manager))
     ;; Get last item from recent files
     (let ((info (first (last (gtk:recent-manager-items recent)))))

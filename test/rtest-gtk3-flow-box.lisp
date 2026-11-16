@@ -330,7 +330,7 @@
 ;;;     gtk_flow_box_get_child_at_index
 
 (test gtk-flow-box-insert
-  (glib-test:with-check-memory (flowbox (child1 2) (child2 2) (child3 2) :strong 3)
+  (glib-test:with-check-memory (flowbox (child1 :ref 2) (child2 :ref 2) (child3 :ref 2) :strong 3)
     (setf flowbox (gtk:flow-box-new))
     (setf child1 (gtk:button-new))
     (setf child2 (gtk:button-new))
@@ -354,7 +354,7 @@
 ;;;     gtk_flow_box_set_vadjustment
 
 (test gtk-flow-box-set-adjustment
-  (glib-test:with-check-memory (flowbox (hadjustment 3) (vadjustment 3) :strong 2)
+  (glib-test:with-check-memory (flowbox (hadjustment :ref 3) (vadjustment :ref 3) :strong 2)
     (setf flowbox (gtk:flow-box-new))
     (setf hadjustment (make-instance 'gtk:adjustment))
     (setf vadjustment (make-instance 'gtk:adjustment))

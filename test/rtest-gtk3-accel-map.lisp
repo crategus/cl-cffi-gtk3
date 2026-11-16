@@ -98,7 +98,7 @@
 ;; The returned accel map is a global object of the C library
 
 (test gtk-accel-map-get
-  (glib-test:with-check-memory ((accelmap 2) :strong 1)
+  (glib-test:with-check-memory ((accelmap :ref 2) :strong 1)
     (is (typep (setf accelmap (gtk:accel-map-get)) 'gtk:accel-map))))
 
 ;;;   gtk_accel_map_lock_path

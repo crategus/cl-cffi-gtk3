@@ -98,7 +98,7 @@
 ;;;     position
 
 (test gtk-tool-item-group-child-properties
-  (glib-test:with-check-memory (group (button 3) :strong 1)
+  (glib-test:with-check-memory (group (button :ref 3) :strong 1)
     (setf group (gtk:tool-item-group-new "label"))
     (setf button (gtk:menu-tool-button-new-from-stock "gtk-ok"))
     (is-false (gtk:tool-item-group-insert group button -1))

@@ -82,7 +82,7 @@
 ;;;     gtk_layout_new
 
 (test gtk-layout-new
-  (glib-test:with-check-memory (layout (adjustment 3) :strong 3)
+  (glib-test:with-check-memory (layout (adjustment :ref 3) :strong 3)
     (is (typep (setf layout (gtk:layout-new)) 'gtk:layout))
     (is (eq 'gtk:adjustment (type-of (gtk:scrollable-hadjustment layout))))
     (is (eq 'gtk:adjustment (type-of (gtk:scrollable-vadjustment layout))))

@@ -58,7 +58,7 @@
     (is (string= "button" (gtk:buildable-name button)))))
 
 (test gtk-buildable-name.2
-  (glib-test:with-check-memory (builder (dialog 2) (vbox 2) (hbuttonbox 2) :strong 3)
+  (glib-test:with-check-memory (builder (dialog :ref 2) (vbox :ref 2) (hbuttonbox :ref 2) :strong 3)
     (is (typep (setf builder
                      (gtk:builder-new-from-string *dialog-gtk-buildable*))
                'gtk:builder))
@@ -76,7 +76,7 @@
 ;;;     gtk_buildable_add_child
 
 (test gtk-buildable-add-child
-  (glib-test:with-check-memory (builder (button-box 4) (button1 2) (label 2) :strong 6)
+  (glib-test:with-check-memory (builder (button-box :ref 4) (button1 :ref 2) (label :ref 2) :strong 6)
     (is (typep (setf builder
                      (gtk:builder-new-from-string *dialog-gtk-buildable*))
                'gtk:builder))
@@ -103,7 +103,7 @@
 ;;;     gtk_buildable_get_internal_child
 
 (test gtk-buildable-internal-child
-  (glib-test:with-check-memory (builder (dialog 2) :strong 2)
+  (glib-test:with-check-memory (builder (dialog :ref 2) :strong 2)
     (is (typep (setf builder
                      (gtk:builder-new-from-string *dialog-gtk-buildable*))
                'gtk:builder))

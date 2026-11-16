@@ -55,7 +55,7 @@
 
 (test gtk-tree-model-sort-new-with-model
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((store 2) model :strong 1)
+    (glib-test:with-check-memory ((store :ref 2) model :strong 1)
       ;; Create list store as model
       (setf store (create-list-store-for-package "GTK"))
       ;; Create sortable tree model
@@ -67,7 +67,7 @@
 
 (test gtk-tree-model-sort-convert-child-path-to-path
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((store 2) model :strong 1)
+    (glib-test:with-check-memory ((store :ref 2) model :strong 1)
       (let* ((column 1)
              (path1 (gtk:tree-path-new-first))
              (path2 (gtk:tree-path-new-first))
@@ -99,7 +99,7 @@
 
 (test gtk-tree-model-sort-convert-child-iter-to-iter
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((store 2) model :strong 1)
+    (glib-test:with-check-memory ((store :ref 2) model :strong 1)
       (let* ((column 1)
              iter1 iter2
              value1 value2 value3)
@@ -128,7 +128,7 @@
 
 (test gtk-tree-model-sort-convert-path-to-child-path
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((store 2) model :strong 1)
+    (glib-test:with-check-memory ((store :ref 2) model :strong 1)
       (let* ((column 1)
              (path1 (gtk:tree-path-new-first))
              (path2 (gtk:tree-path-new-first))
@@ -160,7 +160,7 @@
 
 (test gtk-tree-model-sort-convert-iter-to-child-iter
   (when *first-run-testsuite*
-    (glib-test:with-check-memory ((store 2) model :strong 1)
+    (glib-test:with-check-memory ((store :ref 2) model :strong 1)
       (let* ((column 1)
              iter1 iter2
              value1 value2 value3)

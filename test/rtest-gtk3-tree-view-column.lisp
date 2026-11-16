@@ -154,7 +154,7 @@
 ;;;     gtk_tree_view_column_new_with_area
 
 (test gtk-tree-view-column-new-with-area
-  (glib-test:with-check-memory ((area 3) column :strong 1)
+  (glib-test:with-check-memory ((area :ref 3) column :strong 1)
     (is (typep (setf area (gtk:cell-area-box-new)) 'gtk:cell-area-box))
     (is (typep (setf column
                      (gtk:tree-view-column-new-with-area area))

@@ -164,7 +164,7 @@
 ;;;     gtk_combo_box_new_with_model
 
 (test gtk-combo-box-new-with-model
-  (glib-test:with-check-memory (box (model 2) :strong 1)
+  (glib-test:with-check-memory (box (model :ref 2) :strong 1)
     (is (typep (setf model (gtk:list-store-new)) 'gtk:tree-model))
     (is (typep (setf box (gtk:combo-box-new-with-model model)) 'gtk:combo-box))
     ;; Remove references
@@ -173,7 +173,7 @@
 ;;;     gtk_combo_box_new_with_model_and_entry
 
 (test gtk-combo-box-new-with-model-and-entry
-  (glib-test:with-check-memory (box (model 2) :strong 1)
+  (glib-test:with-check-memory (box (model :ref 2) :strong 1)
     (is (typep (setf model (gtk:list-store-new)) 'gtk:tree-model))
     (is (typep (setf box (gtk:combo-box-new-with-model-and-entry model)) 'gtk:combo-box))
     ;; Remove references
